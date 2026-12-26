@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cutoffs below five give an empty set, and ten first makes the denominator positive.",
+      "clause": "range",
+      "conclusion": "The numerator and denominator both use precisely the same cutoff and the same set of candidates.",
+      "definitions": "The counted candidates at each cutoff are exactly the natural inputs in the inclusive interval from five through the cutoff.",
+      "dependencies": "The finite interval permits ordinary counts without needing any convergence assumption to form each term.",
+      "hypotheses": "Primality of the smaller endpoint already implies the lower bound five, so the explicit interval loses no selected input.",
+      "nonvacuity": "At cutoff 1226 the verified set has fifty inputs, including the endpoint.",
+      "quantifiers": "The outer cutoff ranges over natural numbers and tends to infinity.",
+      "scope_and_credit": "The source counts positive midpoints in order, which is equivalent to using these numerical cutoffs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input five the lower endpoint equals two, but the upper endpoint excludes that candidate.",
+      "clause": "left",
+      "conclusion": "A prime lower endpoint is required in addition to the other two primality conditions.",
+      "definitions": "The expression is three less than the candidate using natural subtraction.",
+      "dependencies": "The frozen Open Math Agents definition independently uses the same natural subtraction and primality test.",
+      "hypotheses": "The explicit lower bound five makes natural subtraction identical to ordinary subtraction for this test.",
+      "nonvacuity": "The source example ten has the prime lower endpoint seven.",
+      "quantifiers": "The lower endpoint is tested for every candidate included through a given cutoff.",
+      "scope_and_credit": "The endpoint rule is the first of Sulaiman's three tests on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At input five the upper endpoint equals eight and rejects the exceptional possible even lower endpoint.",
+      "clause": "right",
+      "conclusion": "The two endpoints differ by six, with no assumption about primes between them.",
+      "definitions": "The expression adds exactly three to the candidate before testing primality.",
+      "dependencies": "The addition is in natural numbers and matches integer addition on the positive range.",
+      "hypotheses": "The lower endpoint and divisor-sum gcd are also tested on the same candidate.",
+      "nonvacuity": "The source example ten has upper endpoint thirteen, while eight has upper endpoint eleven.",
+      "quantifiers": "The upper endpoint is tested for every candidate in the very same finite interval.",
+      "scope_and_credit": "The source's reference to prime pairs differing by six does not require consecutive primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The small input eight has exactly four divisors and the sum fifteen.",
+      "clause": "sum",
+      "conclusion": "The sum supplies the second argument of the gcd for each candidate individually.",
+      "definitions": "The definition sums one copy of every element of the finite set of natural divisors.",
+      "dependencies": "The pinned formal definition sigma uses the same finite divisor set and natural sum.",
+      "hypotheses": "Every counted candidate is positive, so the set includes one and the candidate itself.",
+      "nonvacuity": "The sieve and direct divisor-pair calculation give the same sums and recover both worked examples.",
+      "quantifiers": "The divisor sum is taken for every positive candidate whose gcd is computed.",
+      "scope_and_credit": "This is the ordinary sum of divisors used in each implementation, with exponent one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The gcd can be one, as for eight, and such a candidate fails membership.",
+      "clause": "gcd",
+      "conclusion": "Both the membership rule and the numerator classification use the same gcd expression.",
+      "definitions": "Natural greatest common divisor computes the common divisor before any prime test.",
+      "dependencies": "The named membership definition at the pinned revision uses the natural gcd with exactly this sum.",
+      "hypotheses": "The candidate is positive and the divisor sum is positive in all counted cases.",
+      "nonvacuity": "For 196 the divisor sum is 399 and the gcd is seven, so the gcd is not always two.",
+      "quantifiers": "For each candidate the gcd compares its own number with its own divisor sum.",
+      "scope_and_credit": "The encoded operation is the gcd in Sulaiman's definition and in the ratio described by the comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint eight fails although its two endpoints are prime, since its gcd is one.",
+      "clause": "select",
+      "conclusion": "The filter includes exactly the midpoints in the sequence, including those with an odd prime gcd.",
+      "definitions": "The defining conjunction includes primality of the two endpoints and of the computed gcd.",
+      "dependencies": "The pinned InSeq definition has all three conjuncts and the subsidiary sequence intersection has the same meaning.",
+      "hypotheses": "The same positive input determines the endpoints and the divisor sum.",
+      "nonvacuity": "The midpoint 196 is included because its gcd of seven is prime.",
+      "quantifiers": "All three tests must hold simultaneously for each candidate to count in the denominator.",
+      "scope_and_credit": "The full source rule is preserved rather than replacing the third primality test with equality to two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The midpoint 196 is in the denominator at and beyond its index and is excluded from the numerator.",
+      "clause": "two",
+      "conclusion": "The resulting numerator is the number of qualifying midpoints having precisely the distinguished gcd.",
+      "definitions": "The second filter is applied to the existing members, with an equality test on the same gcd expression.",
+      "dependencies": "The subset relation means the two counts share the same cutoff and candidate predicate.",
+      "hypotheses": "Every numerator entry must already satisfy all three denominator tests.",
+      "nonvacuity": "The bounded replay yields forty-nine numerator entries out of fifty at the printed cutoff.",
+      "quantifiers": "The numerator counts those members of the selected set whose gcd equals two at that same cutoff.",
+      "scope_and_credit": "The distinguished value two comes from the density comment, while other prime gcd values remain in the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Early empty cutoffs contribute only finitely many values and cannot affect the limit.",
+      "clause": "relative",
+      "conclusion": "The quotient is the relative proportion within the specified subsequence.",
+      "definitions": "The two finite cardinalities are coerced to real numbers before division.",
+      "dependencies": "The companion infinite statement uses finite set cardinality, which agrees here with the filtered finite range.",
+      "hypotheses": "For all cutoffs at least ten the included example guarantees a nonzero denominator.",
+      "nonvacuity": "At the declared finite cutoff the proportion is forty-nine over fifty, a direct nonzero example.",
+      "quantifiers": "The real denominator is the count of selected midpoints, not the cutoff or the count of all prime pairs.",
+      "scope_and_credit": "This matches the words within the sequence in the original density conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The verified exceptional term prevents a permanently finite selected set from giving a limit of one.",
+      "clause": "limit",
+      "conclusion": "The conclusion would make the proportion of odd prime gcd values among the selected midpoints tend to zero.",
+      "definitions": "The real neighbourhood filter at one expresses convergence of the relative proportion to one.",
+      "dependencies": "The cited reduction controls the exceptions by square order and requires additional growth hypotheses to compare that count with the denominator.",
+      "hypotheses": "The positivity of the denominator after cutoff ten is compatible with the ordinary relative-density limit.",
+      "nonvacuity": "The computation through one million finds twelve exceptions but supplies no unconditional denominator growth estimate.",
+      "quantifiers": "The claim requires convergence for all sufficiently large natural cutoffs in the at-top filter.",
+      "scope_and_credit": "Sulaiman's revision two states the unrestricted conjecture, and both fixed external proof routes leave that exact limit open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0079959d989c0fa3203cc66d24c40882ed1c3d85fa70a8368fa2890783295e56",
+  "repository": "lean4human/L4H-20261226-101322-F436-SulaimanPrimePairDensity",
+  "reviewer_operation": "site-review-cOtcJCgmNT91LXX6wLlmtmCib8XR2NAGXCqfu2VtiWY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source asks for relative natural density within the sequence defined by the three primality tests. The Lean target uses all three tests on exactly the same positive midpoint for both counts and tests equality to two only in the numerator. The source example ten ensures the denominator is positive from ten onward. The finite replay and the explicit exception at 196 distinguish this limit from an all-input equality. The outer natural cutoff tends to infinity, the counts are real before division and the target adds no growth hypothesis.",
+  "source_digest": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb",
+  "target_id": "proposition"
+}
