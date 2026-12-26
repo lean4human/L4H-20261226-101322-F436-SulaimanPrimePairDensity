@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-101322-F436-SulaimanPrimePairDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c4e29fa49bb265b0316aae6161700282a36af12a7a47bd132296dd63d958cfc0",
+      "source": {
+        "revision": "41e859d7434aa7038f03b79aa36d08567c58c57f",
+        "path": "README.md",
+        "sha256": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb",
+        "authors": [
+          "Aied Sulaiman"
+        ],
+        "locator": "Aied Sulaiman, OEIS A395792, revision ten, lines five through eight, membership and relative natural density conjecture.",
+        "prior_credit": "Aied Sulaiman proposed this conjecture in May 2026. Sudharsan Rajendiran recorded the statement in Open Math Agents. A proposed reduction by para1lel assumes two estimates for counts of prime pairs."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the proportion of the selected midpoints with $g(k)=2$ tend to $1$? That is, do we have\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{k\\in S_N:g(k)=2\\}}{\\# S_N}=1\\,?$$",
+          "title": "How often is the divisor sum gcd two among prime pair midpoints with gap six and prime gcd",
+          "value": "The denominator counts only midpoints that pass all three tests. The question is whether the share of odd prime gcd values within that group vanishes."
+        },
+        "zh": {
+          "statement": "在选出的中点中，满足 $g(k)=2$ 的比例是否趋于 $1$？即是否有\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{k\\in S_N:g(k)=2\\}}{\\# S_N}=1\\,?$$",
+          "title": "相差六的素数对中点与其正因数和的最大公因数若是素数，是否几乎总为二",
+          "value": "分母只计入通过全部三项检验的中点。问题是其中最大公因数为奇素数的中点所占的比例是否趋于零。"
+        }
+      }
+    }
+  }
 }
