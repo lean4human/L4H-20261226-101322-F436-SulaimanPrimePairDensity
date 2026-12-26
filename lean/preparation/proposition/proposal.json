@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Numbers k",
+      "id": "range",
+      "lean_fragment": "Finset.Icc 5 N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k-3 and k+3 are prime",
+      "id": "left",
+      "lean_fragment": "Nat.Prime (k - 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k-3 and k+3 are prime",
+      "id": "right",
+      "lean_fragment": "Nat.Prime (k + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sigma(k)",
+      "id": "sum",
+      "lean_fragment": "∑ d ∈ k.divisors, d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gcd(k, sigma(k))",
+      "id": "gcd",
+      "lean_fragment": "Nat.gcd k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gcd(k, sigma(k)) is prime",
+      "id": "select",
+      "lean_fragment": "Nat.Prime (sulaimanGcd k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "gcd(k, sigma(k)) = 2",
+      "id": "two",
+      "lean_fragment": "(sulaimanTerms N).filter fun k => sulaimanGcd k = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "within the sequence",
+      "id": "relative",
+      "lean_fragment": "((sulaimanTerms N).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "natural density 1",
+      "id": "limit",
+      "lean_fragment": "Filter.atTop (nhds 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41e859d7434aa7038f03b79aa36d08567c58c57f",
+  "reading": {
+    "en": {
+      "contribution": "The denominator counts only midpoints that pass all three tests. The question is whether the share of odd prime gcd values within that group vanishes.",
+      "credit": "Aied Sulaiman proposed this conjecture in May 2026. Sudharsan Rajendiran recorded the statement in Open Math Agents. A proposed reduction by para1lel assumes two estimates for counts of prime pairs.",
+      "motivation": "Ten and one hundred ninety-six both qualify. Their greatest common divisors with their divisor sums are two and seven. How frequent can exceptions like the second one be?",
+      "statement": "Does the proportion of the selected midpoints with $g(k)=2$ tend to $1$? That is, do we have\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{k\\in S_N:g(k)=2\\}}{\\# S_N}=1\\,?$$",
+      "title": "How often is the divisor sum gcd two among prime pair midpoints with gap six and prime gcd"
+    },
+    "zh": {
+      "contribution": "分母只计入通过全部三项检验的中点。问题是其中最大公因数为奇素数的中点所占的比例是否趋于零。",
+      "credit": "Aied Sulaiman 于 2026 年 5 月提出此猜想。Sudharsan Rajendiran 在 Open Math Agents 写出了命题。para1lel 提出了一条归约思路，仍需两项关于素数对数量的估计。",
+      "motivation": "十和一百九十六都符合条件，它们与各自正因数和的最大公因数分别为二和七。后一类例外有多常见？",
+      "statement": "在选出的中点中，满足 $g(k)=2$ 的比例是否趋于 $1$？即是否有\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{k\\in S_N:g(k)=2\\}}{\\# S_N}=1\\,?$$",
+      "title": "相差六的素数对中点与其正因数和的最大公因数若是素数，是否几乎总为二"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-101322-F436-SulaimanPrimePairDensity",
+  "review_scope": {
+    "boundary_cases": "The first prime test forces k to be at least five. At ten the denominator is already positive and stays positive. The value of the quotient at smaller cutoffs does not affect the limit. There is no assumption of infinitely many pairs or of consecutive primes.",
+    "correspondence": {
+      "conclusion": "The fraction of qualifying midpoints with greatest common divisor two tends to one as the cutoff tends to infinity.",
+      "correspondence": "The closed interval includes both endpoints. Filtering it by the three prime tests gives the denominator set. Filtering that set again for gcd two gives the numerator set. Casting both sizes to real numbers avoids integer division. Convergence at the natural number filter at infinity expresses relative natural density without an extra growth hypothesis.",
+      "definitions": "Positive integer midpoints and integer cutoffs. The divisor sum uses positive divisors. The counts are finite cardinalities, cast to real numbers before division.",
+      "hypotheses": "For a positive integer $k$, let $\\sigma(k)$ be the sum of its positive divisors and put $g(k)=\\gcd(k,\\sigma(k))$. For each positive integer $N$, let\n\n$$S_N=\\{k\\in\\mathbb Z:5\\le k\\le N,\\ k-3,\\ k+3,\\ g(k)\\text{ are all prime}\\}.$$\n\nThe primes $k-3$ and $k+3$ need not be consecutive. For $N\\ge10$ the set contains $10$.",
+      "reviewer": "site-review-cOtcJCgmNT91LXX6wLlmtmCib8XR2NAGXCqfu2VtiWY",
+      "scope": "The first prime test forces k to be at least five. At ten the denominator is already positive and stays positive. The value of the quotient at smaller cutoffs does not affect the limit. There is no assumption of infinitely many pairs or of consecutive primes.",
+      "source_statement": "Does the proportion of the selected midpoints with $g(k)=2$ tend to $1$? That is, do we have\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{k\\in S_N:g(k)=2\\}}{\\# S_N}=1\\,?$$"
+    },
+    "dependencies": "Natural primes and divisors, finite sets and their cardinalities, and convergence of real sequences.",
+    "domains": "Positive integer midpoints and integer cutoffs. The divisor sum uses positive divisors. The counts are finite cardinalities, cast to real numbers before division.",
+    "nonvacuity": "Ten passes all three tests and has gcd two. The midpoint 196 also passes, with endpoints 193 and 199 and gcd seven. Thus the ratio is defined eventually and is not identically one.",
+    "preparer": "site-publication-41e859d7434aa7038f03b79aa36d08567c58c57f",
+    "reviewer": "site-review-cOtcJCgmNT91LXX6wLlmtmCib8XR2NAGXCqfu2VtiWY",
+    "source_sha256": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb",
+    "target_digest": "c4e29fa49bb265b0316aae6161700282a36af12a7a47bd132296dd63d958cfc0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aied Sulaiman"
+    ],
+    "locator": "Aied Sulaiman, OEIS A395792, revision ten, lines five through eight, membership and relative natural density conjecture.",
+    "path": "README.md",
+    "prior_credit": "Aied Sulaiman proposed this conjecture in May 2026. Sudharsan Rajendiran recorded the statement in Open Math Agents. A proposed reduction by para1lel assumes two estimates for counts of prime pairs.",
+    "revision": "41e859d7434aa7038f03b79aa36d08567c58c57f",
+    "sha256": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb"
+  },
+  "source_digest": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb",
+  "sources": {
+    "README.md": {
+      "sha256": "9cf2e91a7dad1a4ce774a2eed3ea5b60f3ba2869d20835c405cf6b5e14243fcb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef sulaimanGcd (k : ℕ) : ℕ :=\n  Nat.gcd k (∑ d ∈ k.divisors, d)\n\ndef sulaimanTerms (N : ℕ) : Finset ℕ :=\n  (Finset.Icc 5 N).filter fun k =>\n    Nat.Prime (k - 3) ∧ Nat.Prime (k + 3) ∧ Nat.Prime (sulaimanGcd k)\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun N : ℕ =>\n      (((sulaimanTerms N).filter fun k => sulaimanGcd k = 2).card : ℝ) /\n      ((sulaimanTerms N).card : ℝ))\n    Filter.atTop (nhds 1)\n",
+    "state": "preparing",
+    "target_digest": "c4e29fa49bb265b0316aae6161700282a36af12a7a47bd132296dd63d958cfc0"
+  },
+  "target_id": "proposition"
+}
